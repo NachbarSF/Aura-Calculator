@@ -1223,5 +1223,13 @@ document.querySelector('.flask').addEventListener('click',e=>{
 });
 applyView();applyLang();
 </script>
+<script>(function () {  // Besucher zaehlen (GoatCounter, ohne Cookies) - eigener Pfad /aura, getrennt von der Bestenliste
+try {
+if (!/^https:$/.test(location.protocol) || !/(^|\.)sfboard\.net$/.test(location.hostname)) return;
+var u = 'https://nachbar.goatcounter.com/count?p=' + encodeURIComponent('/aura' + location.pathname) + '&t=' + encodeURIComponent(String(document.title || '').slice(0, 120)) +
+  '&r=' + encodeURIComponent(document.referrer || '') + '&s=' + encodeURIComponent(screen.width + ',' + screen.height + ',' + (window.devicePixelRatio || 1)) + '&rnd=' + Math.random().toString(36).slice(2);
+new Image().src = u;
+} catch (e) {}
+})();</script>
 </body>
 </html>
