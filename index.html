@@ -1226,6 +1226,10 @@ applyView();applyLang();
 <script>(function () {  // Besucher zaehlen (GoatCounter, ohne Cookies) - eigener Pfad /aura, getrennt von der Bestenliste
 try {
 if (!/^https:$/.test(location.protocol) || !/(^|\.)sfboard\.net$/.test(location.hostname)) return;
+var h = location.hash;  // dieser Browser zaehlt nicht mit: #zaehlen-aus-nb, wieder an: #zaehlen-an-nb
+if (h === '#zaehlen-aus-nb') localStorage.setItem('sf-gcx', '1'); else if (h === '#zaehlen-an-nb') localStorage.removeItem('sf-gcx');
+if (h === '#zaehlen-aus-nb' || h === '#zaehlen-an-nb') history.replaceState(null, '', location.pathname + location.search);
+if (localStorage.getItem('sf-gcx') === '1') return;
 var u = 'https://nachbar.goatcounter.com/count?p=' + encodeURIComponent('/aura' + location.pathname) + '&t=' + encodeURIComponent(String(document.title || '').slice(0, 120)) +
   '&r=' + encodeURIComponent(document.referrer || '') + '&s=' + encodeURIComponent(screen.width + ',' + screen.height + ',' + (window.devicePixelRatio || 1)) + '&rnd=' + Math.random().toString(36).slice(2);
 new Image().src = u;
